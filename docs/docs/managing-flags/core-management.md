@@ -37,7 +37,7 @@ Multivariate flags let you define multiple variants with percentage weightings (
 - Deterministic per environment: the same identity gets the same variant within an environment unless you change weights.
 - Stable weights matter: changing weightings during a live test can re-bucket users; avoid mid-test weight changes unless you intentionally want to reshuffle.
 - Per-environment: identity bucketing is independent per environment; the same identity can land in different buckets across environments.
-- Percentages must sum to 100% and you need at least two variants.
+- Variant percentages can't total more than 100%; any remaining percentage is served the control value. You need at least two variants.
 - The SDK returns both the boolean `enabled` state and the multivariate `value`; use the value to drive your experiment behaviour.
 
 If you need to test unauthenticated traffic, generate a unique identifier (like a GUID/UUID) for each anonymous user and store it persistently (e.g., in a cookie or localStorage) so the same user gets the same variant across sessions.
