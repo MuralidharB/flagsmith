@@ -2,6 +2,24 @@
 # that are not extracted from code (build config, Compose, workflows, settings
 # defaults). Every fact is re-resolved against source at generation time.
 
+product:
+  # Declared by the maintainer on 2026-12-16 during git2docs validation: the
+  # generated docs had classified this repo as a Library/SDK. Source: README.md
+  # ("open-source feature management platform ... self-hosted, private cloud,
+  # and cloud").
+  name: Flagsmith
+  one_liner: Open-source feature flag, remote config and experimentation platform you can self-host.
+  deployment_model: self-hosted service (Docker image / Docker Compose / Kubernetes) and SaaS — NOT a library installed via a package manager
+  audience: platform and DevOps engineers who deploy and operate Flagsmith; application developers who call its REST API or use its SDKs
+  audience_level: intermediate
+  components:
+    - Core API (Django, api/) — admin REST API and SDK endpoints under /api/v1/
+    - Frontend dashboard (React, frontend/)
+    - Task processor (background work; run-task-processor command)
+    - Edge API support (api/edge_api/, api/environments/dynamodb/)
+    - MCP server (mcp/, flagsmith-mcp)
+  out_of_scope: per-language SDKs live in separate repositories (flagsmith-*-client); this repo does not publish them
+
 authority:
   # Pointers, never copies — these surfaces are extracted directly.
   - api/ Django URL routes and DRF serializers (Core API surface)
