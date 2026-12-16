@@ -1,0 +1,117 @@
+# Anchored facts for git2docs: exact strings the documentation must reproduce
+# that are not extracted from code (build config, Compose, workflows, settings
+# defaults). Every fact is re-resolved against source at generation time.
+
+authority:
+  # Pointers, never copies — these surfaces are extracted directly.
+  - api/ Django URL routes and DRF serializers (Core API surface)
+  - sdk/openapi.yaml (SDK / Edge API surface)
+  - sdk/evaluation-context.json, sdk/evaluation-result.json (flag evaluation schemas)
+
+facts:
+  images:
+    - name: compose_image
+      value: docker.flagsmith.com/flagsmith/flagsmith
+      src: docker-compose.yml:63
+      match: docker.flagsmith.com/flagsmith/flagsmith:latest
+      note: every Flagsmith service in the reference Compose file uses this one image (lines 63, 75, 90)
+    - name: unified_image_dockerhub
+      value: flagsmith
+      src: .github/workflows/platform-docker-build-test-publish.yml:196
+      match: 'target-image: flagsmith'
+      near: docker-build-unified.outputs.image
+      note: the unified (API + dashboard) image, built from the oss-unified Dockerfile target (same file, line 51)
+    - name: api_image_dockerhub
+      value: flagsmith-api
+      src: .github/workflows/platform-docker-build-test-publish.yml:168
+      match: 'target-image: flagsmith-api'
+      near: docker-build-api.outputs.image
+    - name: frontend_image_dockerhub
+      value: flagsmith-frontend
+      src: .github/workflows/platform-docker-build-test-publish.yml:182
+      match: 'target-image: flagsmith-frontend'
+      near: docker-build-frontend.outputs.image
+    - name: default_dockerfile_target
+      value: oss-unified
+      src: Dockerfile:16
+      match: '(`oss-unified` stage is the default one'
+
+  container_commands:
+    - name: api_entrypoint
+      value: flagsmith
+      src: Dockerfile:149
+      match: 'ENTRYPOINT ["flagsmith"]'
+    - name: api_default_command
+      value: migrate-and-serve
+      src: Dockerfile:151
+      match: 'CMD ["migrate-and-serve"]'
+    - name: api_healthcheck_command
+      value: flagsmith healthcheck tcp
+      src: Dockerfile:154
+    - name: compose_migrate_command
+      value: migrate
+      src: docker-compose.yml:65
+      match: '- migrate'
+    - name: compose_serve_command
+      value: serve
+      src: docker-compose.yml:78
+      match: '- serve'
+    - name: compose_task_processor_command
+      value: run-task-processor
+      src: docker-compose.yml:99
+      match: 'command: run-task-processor'
+
+  ports:
+    - name: api_container_port
+      value: '8000'
+      src: Dockerfile:147
+      match: EXPOSE 8000
+    - name: frontend_container_port
+      value: '8080'
+      src: Dockerfile:250
+      match: EXPOSE 8080
+      note: the standalone flagsmith-frontend image listens on 8080, not 8000
+    - name: compose_task_processor_host_port
+      value: 8001:8000
+      src: docker-compose.yml:95
+
+  task_processor:
+    - name: task_run_method_default
+      value: SEPARATE_THREAD
+      src: api/app/settings/common.py:1225
+      match: else TaskRunMethod.SEPARATE_THREAD
+      note: default unless RUN_BY_PROCESSOR is set (api/app/settings/common.py:1215); a separate task processor container needs TASK_RUN_METHOD=TASK_PROCESSOR (docker-compose.yml:87)
+    - name: task_processor_requires_run_method
+      value: TASK_PROCESSOR
+      src: docker-compose.yml:87
+      match: only needed if TASK_RUN_METHOD set to TASK_PROCESSOR
+
+  settings_defaults:
+    - name: use_postgres_for_analytics_default
+      value: 'False'
+      src: api/app/settings/common.py:442
+      match: 'env.bool("USE_POSTGRES_FOR_ANALYTICS", default=False)'
+    - name: prevent_signup_default
+      value: 'False'
+      src: api/app/settings/common.py:1272
+      match: 'env.bool("PREVENT_SIGNUP", default=False)'
+    - name: self_hosted_flag_defaults_file
+      value: api/integrations/flagsmith/data/environment.json
+      src_files: [api/integrations/flagsmith/data/environment.json]
+      note: self-hosted installations evaluate Flagsmith-on-Flagsmith flags against this offline document
+
+  compatibility:
+    - name: api_python_requirement
+      value: '>=3.12, <3.14'
+      src: api/pyproject.toml:12
+    - name: image_python_version
+      value: '3.13'
+      src: Dockerfile:58
+      match: ARG PYTHON_VERSION=3.13
+    - name: image_node_version
+      value: '24'
+      src: Dockerfile:57
+      match: ARG NODE_VERSION=24
+    - name: compose_postgres_image
+      value: postgres:15.5-alpine
+      src: docker-compose.yml:47
