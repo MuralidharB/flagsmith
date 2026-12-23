@@ -113,6 +113,12 @@ facts:
       value: 'False'
       src: api/app/settings/common.py:1272
       match: 'env.bool("PREVENT_SIGNUP", default=False)'
+    - name: prevent_signup_blocks_all_signups
+      value: PREVENT_SIGNUP=True refuses every new user sign-up, invited or not; invite-only sign-up is ALLOW_REGISTRATION_WITHOUT_INVITE=False
+      src: api/custom_auth/permissions.py:21
+      match: return not settings.PREVENT_SIGNUP
+      pages: [organisation-account-management, authentication-access-control, identities-environments, installation, organisations]
+      note: IsSignupAllowed (api/custom_auth/permissions.py:19-21) has no invite exception; invites are checked separately (api/custom_auth/serializers.py:67).
     - name: self_hosted_flag_defaults_file
       value: api/integrations/flagsmith/data/environment.json
       src_files: [api/integrations/flagsmith/data/environment.json]

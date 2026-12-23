@@ -5,7 +5,8 @@ import hmac
 def github_webhook_payload_is_valid(
     payload_body: bytes, secret_token: str, signature_header: str
 ) -> bool:
-    """Verify that the payload was sent from GitHub by validating SHA256.
+    """Verify that the payload was sent from GitHub by validating its SHA1 HMAC
+    signature (the `X-Hub-Signature` header, `sha1=` prefix).
     Raise and return 403 if not authorized.
     """
     if not signature_header:

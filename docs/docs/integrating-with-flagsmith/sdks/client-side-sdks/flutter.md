@@ -22,7 +22,8 @@ Install the [client library](https://pub.dev/packages/flagsmith) by adding it to
 
 ## Basic Usage
 
-The SDK is initialised against a single Environment. You can find your Environment key in the Environment settings page.
+The SDK is initialised against a single Environment. You can find your Environment key on the SDK Keys page for your
+environment.
 
 ### Retrieving feature flags for your project
 
