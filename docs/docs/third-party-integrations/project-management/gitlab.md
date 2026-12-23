@@ -53,8 +53,9 @@ Flagsmith will post a comment to the linked issue or MR with the flag's current
 state across all environments. When the flag state changes, a new comment is
 posted automatically.
 
-A **Flagsmith Feature** label is added to linked issues and merge requests so your
-team can filter for them in GitLab.
+If you tick **Add "Flagsmith Feature" label to linked issues and MRs** in the integration
+settings (off by default), a **Flagsmith Feature** label is added to linked issues and
+merge requests so your team can filter for them in GitLab.
 
 ![Comment posted by Flagsmith in a GitLab issue](/img/integrations/gitlab/comment-in-gitlab.png)
 
