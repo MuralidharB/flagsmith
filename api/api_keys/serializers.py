@@ -7,8 +7,8 @@ from .models import MasterAPIKey
 class MasterAPIKeySerializer(serializers.ModelSerializer):  # type: ignore[type-arg]
     key = serializers.CharField(
         read_only=True,
-        help_text="Since we don't store the api key itself(i.e: we only store the hash) this key will be none "
-        "for every endpoint apart from create",
+        help_text="Since we don't store the api key itself (i.e. we only store the hash), this field is only "
+        "returned by the create endpoint and is omitted from every other response",
     )
     is_admin = serializers.BooleanField(default=True)
 

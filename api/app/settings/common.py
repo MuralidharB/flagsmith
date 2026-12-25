@@ -944,7 +944,7 @@ DJOSER = {
     "EMAIL_FRONTEND_DOMAIN": DOMAIN_OVERRIDE,
     # FE uri to redirect user to from activation email
     "ACTIVATION_URL": "activate/{uid}/{token}",
-    # register or activation endpoint will send confirmation email to user
+    # set to True to send a confirmation email after registration or activation (disabled)
     "LOGIN_FIELD": "email",
     "SEND_CONFIRMATION_EMAIL": False,
     "SERIALIZERS": {
@@ -1013,7 +1013,7 @@ GITHUB_CLIENT_SECRET = env.str("GITHUB_CLIENT_SECRET", default="")
 
 GOOGLE_OAUTH_CLIENT_ID = env.str("GOOGLE_OAUTH_CLIENT_ID", default="")
 
-# Allow the configuration of registration via OAuth
+# Whether users can register without an invite, for both email-and-password and OAuth sign-up
 ALLOW_REGISTRATION_WITHOUT_INVITE = env.bool(
     "ALLOW_REGISTRATION_WITHOUT_INVITE", default=True
 )

@@ -72,7 +72,8 @@ def call_environment_webhooks(  # type: ignore[no-untyped-def]
     :param environment_id: The ID of the environment for which webhooks will be triggered.
     :param data: A mapping containing the data to be sent in the webhook request.
     :param event_type: The type of event to trigger the webhook.
-    :param retries: The number of times to retry the webhook in case of failure (int, default is 3).
+    :param retries: The total number of attempts, including the first, made when the request fails with a
+        connection error or timeout (int, default is settings.WEBHOOK_BACKOFF_RETRIES).
     """
 
     if settings.DISABLE_WEBHOOKS:
@@ -102,7 +103,8 @@ def call_organisation_webhooks(  # type: ignore[no-untyped-def]
     :param organisation_id: The ID of the organisation for which webhooks will be triggered.
     :param data: A mapping containing the data to be sent in the webhook request.
     :param event_type: The type of event to trigger the webhook.
-    :param retries: The number of times to retry the webhook in case of failure (int, default is 3).
+    :param retries: The total number of attempts, including the first, made when the request fails with a
+        connection error or timeout (int, default is settings.WEBHOOK_BACKOFF_RETRIES).
     """
 
     if settings.DISABLE_WEBHOOKS:
@@ -171,7 +173,8 @@ def call_webhook_with_failure_mail_after_retries(  # type: ignore[no-untyped-def
     :param data: A mapping containing the data to be sent in the webhook request.
     :param webhook_type: The type of the webhook to be triggered.
     :param send_failure_mail: Whether to send a failure notification email (bool, default is False).
-    :param max_retries: The maximum number of retries to attempt (int, default is 3).
+    :param max_retries: The total number of attempts, including the first (int, default is 3). Only connection
+                        errors and timeouts are retried; a non-2xx response is logged and not retried.
     :param try_count: Stores the current retry attempt count in scheduled tasks,
                         not needed to be specified (int, default is 1).
     """
