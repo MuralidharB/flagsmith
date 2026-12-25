@@ -359,7 +359,7 @@ Diagnose in this order:
 
 1. **Key prefix and presence.** `server_side_key` values must be non-empty and start with `ser.`. The proxy validates
    this at startup and refuses to launch otherwise — a blank or whitespace-only server key fails the same check.
-2. **Key type.** Confirm the key was created as **Server-side Environment Key** in **Environment settings → SDK Keys**.
+2. **Key type.** Confirm the key was created as **Server-side Environment Key** under the environment's **SDK Keys** page.
    Client-side keys cannot fetch environment documents.
 3. **Key freshness.** If the key was rotated or deleted in the dashboard, the proxy's cached value is now invalid.
 4. **`api_url`.** When self-hosting, [`api_url`](#api_url) must point at your Flagsmith API (e.g.

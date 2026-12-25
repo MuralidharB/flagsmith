@@ -16,8 +16,8 @@ View your Flagsmith flags inside Jira.
 
 ## Integration Setup
 
-1. You need to provide your Flagsmith API key to Jira. You can get your API key by going to `Account > Keys` in
-   Flagsmith.
+1. You need to provide your Flagsmith API key to Jira. You can get your API key from the **API Keys** tab of your
+   Flagsmith account settings.
 2. In Jira, add the app from the
    [Atlassian Marketplace](https://marketplace.atlassian.com/apps/1232743/flagsmith-for-jira).
 3. When prompted, add the Flagsmith API key.

@@ -23705,7 +23705,7 @@ components:
           format: date-time
           title: Expires
         key:
-          description: 'Since we don''t store the api key itself(i.e: we only store the hash) this key will be none for every endpoint apart from create'
+          description: Since we don't store the api key itself (i.e. we only store the hash), this field is only returned by the create endpoint and is omitted from every other response
           type: string
           readOnly: true
         is_admin:
@@ -26038,7 +26038,7 @@ components:
           format: date-time
           title: Expires
         key:
-          description: 'Since we don''t store the api key itself(i.e: we only store the hash) this key will be none for every endpoint apart from create'
+          description: Since we don't store the api key itself (i.e. we only store the hash), this field is only returned by the create endpoint and is omitted from every other response
           type: string
           readOnly: true
         is_admin:

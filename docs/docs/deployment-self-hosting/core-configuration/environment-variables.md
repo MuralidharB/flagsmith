@@ -27,7 +27,8 @@ relevant section below for more details.
   Defaults to `False`. See
   [Django's `CONN_HEALTH_CHECKS` docs](https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-CONN_HEALTH_CHECKS).
 - `REDIS_URL`: The URL of your Redis instance.
-- `ENV`: The environment the application is running in, e.g. "prod".
+- `ENVIRONMENT`: The environment the application is running in: one of `local` (default), `dev`, `staging` or
+  `production`.
 - `SENTRY_DSN`: If you want to send errors to Sentry, specify the DSN here.
 - `SENTRY_TRACE_SAMPLE_RATE`: The percentage of transactions to trace in Sentry. See
   [Sentry's documentation](https://docs.sentry.io/platforms/python/performance/instrumentation/django/#configure) for
@@ -64,7 +65,8 @@ relevant section below for more details.
   `'djoser.permissions.CurrentUserOrAdmin'`. Defaults to `'rest_framework.permissions.AllowAny'`.
 - `ALLOW_REGISTRATION_WITHOUT_INVITE`: Determines whether users can register without an invite. Defaults to True. Set to
   False or 0 to disable. Note that if disabled, new users must be invited via email.
-- `PREVENT_SIGNUP`: Determines whether to prevent new signups.
+- `PREVENT_SIGNUP`: Determines whether to prevent new email-and-password signups, including by invited users. Google and
+  GitHub (OAuth) sign-up does not check it; use `ALLOW_REGISTRATION_WITHOUT_INVITE` to restrict OAuth sign-up.
 - `ENABLE_EMAIL_ACTIVATION`: New user registration will go via email activation flow, default False.
 - `OTEL_EXPORTER_OTLP_ENDPOINT`: Base OTLP/HTTP endpoint (e.g. `http://collector:4318`). If unset, OTel is disabled. See
   [OpenTelemetry](/deployment-self-hosting/observability/opentelemetry).

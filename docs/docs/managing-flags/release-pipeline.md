@@ -88,7 +88,7 @@ After a release pipeline is created and before it is published, it remains in dr
 - The release pipeline is inactive and does not process feature flags.
 - The configuration remains editable.
 - You can modify stages, triggers, and actions freely.
-- Once published, the pipeline becomes immutable and operational.
+- Once published, the pipeline becomes operational. You can unpublish it again while no features are using it.
 
 ### Publishing Process
 
@@ -100,7 +100,7 @@ Once published, a release pipeline cannot be modified. Ensure your configuration
 
 1. Complete your pipeline configuration.
 2. Review all stages, triggers, and actions.
-3. Click **Publish Pipeline**.
+3. Click **Publish Release Pipeline**.
 4. Confirm the action when prompted.
 
 ![Publish Release Pipeline](/img/release-pipelines/publish-release-pipeline.png)

@@ -113,12 +113,12 @@ facts:
       value: 'False'
       src: api/app/settings/common.py:1272
       match: 'env.bool("PREVENT_SIGNUP", default=False)'
-    - name: prevent_signup_blocks_all_signups
-      value: PREVENT_SIGNUP=True refuses every new user sign-up, invited or not; invite-only sign-up is ALLOW_REGISTRATION_WITHOUT_INVITE=False
+    - name: prevent_signup_blocks_password_signups
+      value: PREVENT_SIGNUP=True refuses new email-and-password sign-ups, invited or not; OAuth (Google/GitHub) sign-up does not check it; invite-only sign-up is ALLOW_REGISTRATION_WITHOUT_INVITE=False
       src: api/custom_auth/permissions.py:21
       match: return not settings.PREVENT_SIGNUP
       pages: [organisation-account-management, authentication-access-control, identities-environments, installation, organisations]
-      note: IsSignupAllowed (api/custom_auth/permissions.py:19-21) has no invite exception; invites are checked separately (api/custom_auth/serializers.py:67).
+      note: IsSignupAllowed (api/custom_auth/permissions.py:19-21) is the default USER_CREATE_PERMISSIONS (api/app/settings/common.py:933-935), so it gates only djoser user create; the OAuth serializer checks only the invite rule (api/custom_auth/oauth/serializers.py:102-106).
     - name: self_hosted_flag_defaults_file
       value: api/integrations/flagsmith/data/environment.json
       src_files: [api/integrations/flagsmith/data/environment.json]

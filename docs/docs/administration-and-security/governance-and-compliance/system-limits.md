@@ -83,5 +83,6 @@ the end of your billing period.
 Requests made to [Management API endpoints](/integrating-with-flagsmith/flagsmith-api-overview/management-api) (i.e.,
 non-SDK endpoints) are subject to a default rate limit of 500 requests per minute.
 
-If you are self-hosting, you have the flexibility to modify this limit by adjusting the value of the environment
-variable `USER_THROTTLE_RATE`.
+If you are self-hosting, no rate limit applies by default. To enable one, set `DEFAULT_THROTTLE_CLASSES` to
+`core.throttling.UserRateThrottle` and set the limit with the environment variable `USER_THROTTLE_RATE` (for example,
+`500/min`).
