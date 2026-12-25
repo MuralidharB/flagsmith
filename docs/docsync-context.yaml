@@ -124,6 +124,14 @@ facts:
       src_files: [api/integrations/flagsmith/data/environment.json]
       note: self-hosted installations evaluate Flagsmith-on-Flagsmith flags against this offline document
 
+  api_errors:
+    - name: v2_direct_feature_state_write_body
+      value: 'with v2 feature versioning, a direct feature-state write returns 400 with body {"detail": "..."} only; no code field is sent'
+      src: api/features/versioning/exceptions.py:5
+      match: 'class FeatureVersioningError(APIException):'
+      pages: [features]
+      note: DirectFeatureStateWriteNotAllowedError (api/features/versioning/exceptions.py:17-20) is a plain APIException; REST_FRAMEWORK sets no EXCEPTION_HANDLER (api/app/settings/common.py:361-393), so DRF renders only detail and default_code is never in the body.
+
   compatibility:
     - name: api_python_requirement
       value: '>=3.12, <3.14'
