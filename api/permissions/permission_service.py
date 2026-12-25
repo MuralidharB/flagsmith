@@ -92,10 +92,10 @@ def get_permitted_projects_for_user(
         - User has a role attached with the required permissions(if rbac is enabled)
         - User is in a UserPermissionGroup that has a role attached with the required permissions
     NOTE:
+        - `tag_ids` only affects role (RBAC) permissions, which can be restricted to
+        features with specific tags. Callers pass the IDs of the tags on the feature
+        being acted on, not tags on the project itself.
         - If `tag_ids` is None, tags filter will not be applied
-        - If `tag_ids` is an empty list, only project with no tags will be returned
-        - If `tag_ids` is a list of tag IDs, only project with one of those tags will
-        be returned
     """
     project_ids_from_base_filter = get_object_id_from_base_permission_filter(
         user,
@@ -157,10 +157,10 @@ def get_permitted_environments_for_user(
         - User has a role attached with the required permissions(if rbac is enabled)
         - User is in a UserPermissionGroup that has a role attached with the required permissions(if rbac is enabled)
     NOTE:
+        - `tag_ids` only affects role (RBAC) permissions, which can be restricted to
+        features with specific tags. Callers pass the IDs of the tags on the feature
+        being acted on, not tags on the environment itself.
         - If `tag_ids` is None, tags filter will not be applied
-        - If `tag_ids` is an empty list, only environments with no tags will be returned
-        - If `tag_ids` is a list of tag IDs, only environments with one of those tags will
-        be returned
     """
 
     if is_user_project_admin(user, project):
